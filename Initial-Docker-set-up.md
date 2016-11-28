@@ -1,1 +1,0 @@
-# Initial Docker set-up
