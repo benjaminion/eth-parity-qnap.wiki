@@ -3,7 +3,8 @@
 ## Introduction
 
 By [popular](https://gitter.im/ethcore/parity?at=57fac0fb70fcb5db0c42167b) [demand](https://gitter.im/ethcore/parity?at=57f6c5d6d6251fd1269a659c), I'm documenting my adventures in setting up an Ethereum Parity node on a home NAS box. Planned scope of coverage is,
- * Using Docker to build, run and manage the node
+ * [Using Docker](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker) to run and manage the node
+ * Building your own Docker image
  * Linking to http://ethstats.net
  * Setting up the Parity UI for access from the LAN
  * Setting up a local instance of [MyEtherWallet](https://myetherwallet.com)
