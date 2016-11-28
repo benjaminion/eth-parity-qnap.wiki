@@ -36,28 +36,28 @@ At some point you're going to want to update the Docker image - I found that new
 
 To avoid this, it is necessary to store the blockchain data outside the Parity container.
 
-### Copying the blockchain out of the container
+If you've got a well-synced chain in a container already then you need to extract it first. If you are starting from scratch you can skip this first step and just create an empty _parity/_ directory somewhere in the filesystem - ideally on your SSD if you have one. Mine is in _/share/CACHEDEV2_DATA/parity/_.
+
+### Extracting the blockchain from a container
 
 This requires running a command line on the NAS.
 
-First, use `docker cp` to copy the blockchain data you've already downloaded out of the container onto the NAS's own filesystem. I stopped the Parity container to do this, but I believe this may not be necessary.
+First, use `docker cp` to copy the blockchain data out of the container onto the NAS's own filesystem. It's probably best to stop the Parity container to do this.
 
 ```
-docker cp my_parity:/root/.parity /share/homes/admin/parity
+docker cp my_parity:/root/.parity /share/CACHEDEV2_DATA/parity
 ```
 
-This copies the whole of the container's _.parity_ directory, which includes the blockchain database directory, into a local directory on the NAS called _parity_.
+This copies the whole of the container's _.parity_ directory, which includes the blockchain database directory, into a local directory on the NAS called _/share/CACHEDEV2_DATA/parity_.
 
 Note that _my\_parity_ is the name assigned to the Parity container. Use your name here if you called it something different.
-
-The directory _/share/homes/admin/parity_ is where I initially stored the blockchain folder on the NAS. Now I have an SSD set up as my second disk volume, I use _/share/CACHEDEV2_DATA/parity_ to store the chin database on the SSD.
 
 ### Mounting the blockchain directory back on to containers
 
 Now when we run a Parity image, we can attach the NAS's copy of the blockchain to the container and Parity will start syncing from there rather than right from the beginning. This is done with the `-v` flag to `docker run`:
 
 ```
-docker run -d --name my_parity -v /share/homes/admin/parity:/root/.parity etchcore/parity:latest --pruning fast --warp
+docker run -d --name my_parity -v /share/CACHEDEV2_DATA/parity:/root/.parity etchcore/parity:beta-release --pruning fast --warp
 ```
 
 ## Memory usage in Docker
@@ -95,4 +95,3 @@ docker-compose pull
 docker-compose up -d
 ```
 If there is no update to be done, it won't do anything. If you've edited the compose file, or if the pull command found and downloaded a new image file, it will restart the container.
-
