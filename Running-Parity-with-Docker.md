@@ -55,51 +55,38 @@ Now when we run a Parity image, we can attach the NAS's copy of the blockchain t
 docker run -d --name my_parity -v /share/homes/admin/parity:/root/.parity etchcore/parity:latest --pruning fast --warp
 ```
 
+## Memory usage in Docker
+
+It's worth noting that Docker seems to overstate memory usage. All the Docker metrics I've found (e.g. `docker stats`, _/sys/fs/cgroup/memory/docker/xxx/memory.usage_in_bytes_, the _Container Station_ GUI) apparently include cached memory (disk cache, not Parity cache) which doesn't really count towards total usage. The useful metric is Resident Set Size (RSS) which is the figure that the `top` command reports.
+
+For the record, you can alse see the container's RSS in the output of `cat /sys/fs/cgroup/memory/docker/xxx/memory.stat`, where "xxx" is the docker container's hash value (from `docker ps` for example).
+
 ## Using a _docker-compose.yml_ file
 
 It turns out that a convenient way of updating containers and storing configuration info is to use something called a [compose file](https://docs.docker.com/compose/overview/). These are called _docker-compose.yml_.  One of the advantages is that Docker Compose can automatically check for newer image files in the repository and download them accordingly.
 
-Here's a _docker-compose.yml_ file that implements the configurations we've done so far.
+Here's a _docker-compose.yml_ file that implements the configurations we've done so far as well as a couple of new ones.
 
 ```
-ethereum-node:
-  image: ethcore/parity:latest
-  container_name: my_parity_latest
-  volumes:
-    - /share/homes/admin/parity:/root/.parity
+version: '2'
+services:
+  parity:
+    image: ethcore/parity:beta-release
+    entrypoint: /build/parity/target/release/parity --cache-size 512 --pruning fast --warp
+    network_mode: 'host'
+    volumes:
+      - /share/CACHEDEV2_DATA/parity:/root/.parity
+    mem_limit: 1.5G
 ```
 
-Now all we need to do to update to the newest version of ethcore/parity:latest is the following (make sure you are in the same directory as the compose file). If there is no update it won't do anything. If you've edited the compose file, or if the first command has found and downloaded a new image file, it will restart the container.
+The new configurations added here are as follows.
+* `--cache-size 512` - allocate 512MB of cache for Parity to use as it sees fit.
+* `network_mode: host` - use the QNAP's native network rather than Docker's bridged mode. Gives a small speedup, but seems to be a bit controversial. Anyway, it works well for me.
+* `mem_limit: 1.5G` - set the maximum RSS memory usage of the container to 1.5GB. This is plenty when the network is operating normally, even with the cache. If you eliminate the cache then 500MB is probably enough.
 
+Now all we need to do to update to the newest version of ethcore/parity:beta-release is the following (make sure you are in the same directory as the compose file).
 ```
 docker-compose pull
 docker-compose up -d
 ```
-
-### Network port assignments
-
-Note that I found it was not necessary to add any network port mappings to the file. Docker seems to work it out. If you want to open the RPC port, then you need to do some mapping for port 8545, but that's a whole other story that I'm not going to cover here.
-
-## Resource limits
-
-You probably don't want Parity completely taking over your NAS box; it seems pretty happy to eat up however much memory you throw at it. You can limit the memory and CPU resources in the _Container Station_ GUI by clicking on the Parity container name (_my\_parity\_latest_ for me) and then on "Settings" in the top right. In general it was running fine with 1024MB, but see below for updates about the recent memory-hogging network attacks.
-
-You don't have to restart the container (uncheck the box at the bottom), but it seems a good idea to do so if you are reducing the memory limit.
-
-You can check the actual memory used by the container from the command line. Do a `cd` to `/sys/fs/cgroup/memory/docker/` and then `ls`. You will see container IDs listed - long hexadecimal names - only one if you're just running Parity.
-
-To see the memory actually in use by the container, substitute the container ID in the following.
-```
-cat CONTAINER_ID/memory.usage_in_bytes
-```
-
-To check that the memory limit has been applied, do this.
-```
-cat CONTAINER_ID/memory.limit_in_bytes
-```
-
-You can also try running `docker stats` on a container, though I've had odd results when running multiple containers. More info [here](https://www.datadoghq.com/blog/how-to-collect-docker-metrics/#toc-stats-command6).
-
-Note that every time the container is updated the resource limits need to be reset manually. It's on my _Todo_ list to work out how to do this in the _docker-compose.yml_ file.
-
-
+If there is no update to be done, it won't do anything. If you've edited the compose file, or if the pull command found and downloaded a new image file, it will restart the container.
