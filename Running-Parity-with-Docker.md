@@ -1,5 +1,10 @@
 # Running Parity with Docker
 
+* [Initial set-up](## Initial set-up)
+* [Extracting the blockchain folder](## Extracting the blockchain folder)
+* [Memory usage in Docker](## Memory usage in Docker)
+* [Using a _docker-compose.yml_ file](## Using a _docker-compose.yml_ file)
+
 ## Initial set-up
 
 I started with the QNAP _Container Station_ GUI, but quickly dropped to a command line to do most things. The GUI remains useful for quickly stopping and restarting containers, and for setting resources limits. You need to have _Container Station_ installed in any case to access Docker from the command line, so install it from the _App Center_.
