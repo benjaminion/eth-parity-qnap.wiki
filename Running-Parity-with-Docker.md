@@ -1,9 +1,9 @@
 # Running Parity with Docker
 
-* [Initial set-up](## Initial set-up)
-* [Extracting the blockchain folder](## Extracting the blockchain folder)
-* [Memory usage in Docker](## Memory usage in Docker)
-* [Using a _docker-compose.yml_ file](## Using a _docker-compose.yml_ file)
+* [Initial set-up](#initial-set-up)
+* [Extracting the blockchain folder](#extracting-the-blockchain-folder)
+* [Memory usage in Docker](#memory-usage-in-docker)
+* [Using a Docker Compose file](#using-a-docker-compose-file)
 
 ## Initial set-up
 
@@ -66,7 +66,7 @@ It's worth noting that Docker seems to overstate memory usage. All the Docker me
 
 For the record, you can alse see the container's RSS in the output of `cat /sys/fs/cgroup/memory/docker/xxx/memory.stat`, where "xxx" is the docker container's hash value (from `docker ps` for example).
 
-## Using a _docker-compose.yml_ file
+## Using a Docker Compose file
 
 It turns out that a convenient way of updating containers and storing configuration info is to use something called a [compose file](https://docs.docker.com/compose/overview/). These are called _docker-compose.yml_.  One of the advantages is that Docker Compose can automatically check for newer image files in the repository and download them accordingly.
 
@@ -86,8 +86,8 @@ services:
 
 The new configurations added here are as follows.
 * `--cache-size 512` - allocate 512MB of cache for Parity to use as it sees fit.
-* `network_mode: host` - use the QNAP's native network rather than Docker's bridged mode. Gives a small speedup, but seems to be a bit controversial. Anyway, it works well for me.
-* `mem_limit: 1.5G` - set the maximum RSS memory usage of the container to 1.5GB. This is plenty when the network is operating normally, even with the cache. If you eliminate the cache then 500MB is probably enough.
+* `network_mode: host` - use the QNAP's native network rather than Docker's bridged network mode. Gives a small speedup, but seems to be a bit controversial for some reason. Anyway, it works well for me.
+* `mem_limit: 1.5G` - set the maximum RSS memory usage of the container to 1.5GB. This is plenty when the network is operating normally, even with the cache. If you eliminate the cache then 500MB may be enough.
 
 Now all we need to do to update to the newest version of ethcore/parity:beta-release is the following (make sure you are in the same directory as the compose file).
 ```
@@ -95,3 +95,4 @@ docker-compose pull
 docker-compose up -d
 ```
 If there is no update to be done, it won't do anything. If you've edited the compose file, or if the pull command found and downloaded a new image file, it will restart the container.
+
