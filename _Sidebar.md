@@ -6,13 +6,13 @@
   * [Extracting the blockchain folder](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#extracting-the-blockchain-folder)
   * [Memory usage in Docker](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#memory-usage-in-docker)
   * [Using a Docker Compose file](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#using-a-docker-compose-file)
-* [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#building-your-own-party-docker-image)
+* [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image)
   * [Using the official Docker file](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#using-the-official-docker-file)
   * [Building a specific version](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#building-a-specific-version)
   * [Avoiding hangups](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#avoiding-hangups)
-* [Linking to ethstats.net](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#linking-to-ethstatsnet)
-* [Accessing the Parity UI](https://github.com/benjaminion/eth-parity-qnap/wiki/Accessing-the-Parity-UI#accessing-the-parity-ui) [Work in progress]
-* [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#running-myetherwallet-locally)
+* [Linking to ethstats.net](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net)
+* [Accessing the Parity UI](https://github.com/benjaminion/eth-parity-qnap/wiki/Accessing-the-Parity-UI) [Work in progress]
+* [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally)
   * [Setting up the API Server](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#setting-up-the-api-server-on-the-qnap)
   * [Installing the MEW Web pages](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#installing-the-mew-web-pages)
   * [Client-side config](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#client-side-config)
