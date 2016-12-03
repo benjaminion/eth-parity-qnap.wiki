@@ -6,7 +6,7 @@
   * [Extracting the blockchain folder](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#extracting-the-blockchain-folder)
   * [Memory usage in Docker](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#memory-usage-in-docker)
   * [Using a Docker Compose file](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#using-a-docker-compose-file)
-* Building your own Docker image
+* [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#building-your-own-party-docker-image)
 * Linking to ethstats.net
 * Accessing the Parity UI
 * [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#running-myetherwallet-locally)
