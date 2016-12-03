@@ -8,7 +8,7 @@
   * [Using a Docker Compose file](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#using-a-docker-compose-file)
 * [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#building-your-own-party-docker-image)
 * [Linking to ethstats.net](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#linking-to-ethstatsnet)
-* Accessing the Parity UI
+* [Accessing the Parity UI](https://github.com/benjaminion/eth-parity-qnap/wiki/Accessing-the-Parity-UI#accessing-the-parity-ui) [Work in progress]
 * [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#running-myetherwallet-locally)
   * [Setting up the API Server](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#setting-up-the-api-server-on-the-qnap)
   * [Installing the MEW Web pages](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#installing-the-mew-web-pages)
