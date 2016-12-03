@@ -69,5 +69,11 @@ wget http://mew.local:3000/api.mew
 3. Unpack this so that the _dist/_ directory becomes the directory you set up for the vhost in step 1. (Rename the directory if you like: mine's called _mew.local_ for obvious resons.)
 4. Edit _js/etherwallet-master.js_ to set `ajaxReq.SERVERURL = "https://mew.local:3000/api.mew";` or `ajaxReq.SERVERURL = "http://mew.local:3000/api.mew";` depending on your HTTPS or HTTP choice. Change the domain or port accordingly if you made different choices above.
 
+That's it for the QNAP configuration.
 
+## Client-side config
+All you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivres/etc/hosts_. You need to add a line as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
+```
+192.168.1.xxx mew.local
+```
 
