@@ -18,7 +18,7 @@ In the below I have applied the following settings. Feel free to change them for
 2. Follow the [official instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) steps 1 through 4 (download and extract source repository; run `npm install` in the _json\_relay\_node_ directory; open the _response.js_ file).
 3. In _response.js_ set both of the host addresses to `127.0.0.1`. This assumes that you are running Parity with default options for JSON RPC (i.e. the interface is running only on _localhost_).
 
-Now we need to insert some extra steps - editing the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, do one of the following.
+Now we need to insert some extra steps to configure the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, use one of the following scripts.
 
 Notes:
 * With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I just found these key and certificate ready-installed on my QNAP box. YMMV.
