@@ -21,4 +21,4 @@ I started playing with all this just ahead of the Great [Ethereum Network Attack
 
 As for networking, I'm on 56Kbit/s ADSL (10Kbit/s upload bandwidth). This seems sufficient for about 25 peers, perhaps more when the [state cleaning](https://www.reddit.com/r/ethereum/comments/5es5g4/a_state_clearing_faq/) is finished.
 
-QNAP firmware version is 4.2.2 which offers a basic Linux shell.
+QNAP firmware version is 4.2.2 which offers a basic Linux shell via _busybox_.
