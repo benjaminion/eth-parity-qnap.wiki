@@ -6,6 +6,12 @@ The following is based on the [instructions](https://github.com/kvhnuke/etherwal
 
 If you are using the Ledger Nano S, MEW insists that you connect with HTTPS; otherwise you can use HTTP. I've noted below where the configurations differ - HTTP is easier of course.
 
+In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
+* Hostname: `mew.local`
+* QNAP IP address: `192.168.1.202`
+* MEW API port: `3000`
+* MEW web page port: `8080` (HTTP), `8081` (HTTPS)
+
 ## Setting up the API Server on the QNAP
 
 1. Install _Node.js v4_ from QNAP AppCenter.
@@ -16,7 +22,7 @@ Now we need to insert some extra steps - editing the _runServer.js_ file. Depend
 
 Notes:
 * With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I just found these key and certificate ready-installed on my QNAP box. YMMV.
-* The vhost name is up to you. I chose `mew.local` for consistency with ither things on my network.
+* The vhost name is up to you. I chose `mew.local` for consistency with other things on my network.
 * The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't in use.
 
 #### _runServer.js_ With HTTPS
@@ -46,7 +52,7 @@ httpServer.listen(3000);
 ```
 
 Next steps:
-1. Edit the _/etc/hosts_ file on the QNAP to add the line `192.168.1.xxx mew.local`, changing the IP address here to the IP address of the QNAP which is connected to your LAN.
+1. Edit the _/etc/hosts_ file on the QNAP to add the line `192.168.1.202 mew.local`, changing the IP address here to the IP address of the QNAP which is connected to your LAN.
 2. Run `node runServer.js` and it should not return any errors.
 
 **TODO:** Work out how to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
@@ -65,15 +71,18 @@ wget http://mew.local:3000/api.mew
 
 ## Installing the MEW Web pages
 1. On the QNAP, in _Control Panel_ -> _Applications_ -> _Web Server_ -> _Virtual Host_ set up a vhost for mew.local. Choose either HTTP or HTTPS consistent with how you set things up above and assign a port. I'm using HTTPS on port 8081.
-2. Download the MEW distribution, dist-vxxx.zip, from https://github.com/kvhnuke/etherwallet/releases/latest (TODO: work out if we can just copy/paste from the source distribution above).
+2. Download the MEW distribution, _dist-vxxx.zip_, from https://github.com/kvhnuke/etherwallet/releases/latest (TODO: work out if we can just copy/paste from the source distribution above).
 3. Unpack this so that the _dist/_ directory becomes the directory you set up for the vhost in step 1. (Rename the directory if you like: mine's called _mew.local_ for obvious resons.)
-4. Edit _js/etherwallet-master.js_ to set `ajaxReq.SERVERURL = "https://mew.local:3000/api.mew";` or `ajaxReq.SERVERURL = "http://mew.local:3000/api.mew";` depending on your HTTPS or HTTP choice. Change the domain or port accordingly if you made different choices above.
+4. Edit _js/etherwallet-master.js_ to set `ajaxReq.SERVERURL = "https://mew.local:3000/api.mew";` or `ajaxReq.SERVERURL = "http://mew.local:3000/api.mew";` depending on your HTTPS or HTTP choice.
 
 That's it for the QNAP configuration.
 
 ## Client-side config
 All you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivres/etc/hosts_. You need to add a line as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
 ```
-192.168.1.xxx mew.local
+192.168.1.202 mew.local
 ```
 
+Now you ought to be good to go!
+
+For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8080` depending on your set-up.
