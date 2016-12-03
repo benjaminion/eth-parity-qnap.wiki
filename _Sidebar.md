@@ -9,4 +9,4 @@
 * Building your own Docker image
 * Linking to ethstats.net
 * Accessing the Parity UI
-* Running MEW locally
+* [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/_new#running-myetherwallet-locally)
