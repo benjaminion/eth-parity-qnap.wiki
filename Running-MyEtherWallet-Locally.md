@@ -62,3 +62,12 @@ wget --no-check-certificate https://mew.local:3000/api.mew
 ```
 wget http://mew.local:3000/api.mew
 ```
+
+## Installing the MEW Web pages
+1. On the QNAP, in _Control Panel_ -> _Applications_ -> _Web Server_ -> _Virtual Host_ set up a vhost for mew.local. Choose either HTTP or HTTPS consistent with how you set things up above and assign a port. I'm using HTTPS on port 8081.
+2. Download the MEW distribution, dist-vxxx.zip, from https://github.com/kvhnuke/etherwallet/releases/latest (TODO: work out if we can just copy/paste from the source distribution above).
+3. Unpack this so that the _dist/_ directory becomes the directory you set up for the vhost in step 1. (Rename the directory if you like: mine's called _mew.local_ for obvious resons.)
+4. Edit _js/etherwallet-master.js_ to set `ajaxReq.SERVERURL = "https://mew.local:3000/api.mew";` or `ajaxReq.SERVERURL = "http://mew.local:3000/api.mew";` depending on your HTTPS or HTTP choice. Change the domain or port accordingly if you made different choices above.
+
+
+
