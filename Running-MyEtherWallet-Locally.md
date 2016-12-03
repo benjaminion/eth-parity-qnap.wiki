@@ -23,7 +23,7 @@ Now we need to insert some extra steps - editing the _runServer.js_ file. Depend
 Notes:
 * With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I just found these key and certificate ready-installed on my QNAP box. YMMV.
 * The vhost name is up to you. I chose `mew.local` for consistency with other things on my network.
-* The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't in use.
+* The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't already in use.
 
 #### _runServer.js_ With HTTPS
 ```javascript
