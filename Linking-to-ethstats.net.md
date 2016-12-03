@@ -54,7 +54,7 @@ For reasons unclear - and believe me I've tried hard to diagnose it - once a day
 
 Having failed to get to the bottom of this I've taken a brute-force approach and now use a `cron` job to restart the container every hour. This seems to be effective, if inelegant.
 
-I added the following line to _/etc/config/crontab_. Modify it to use your container name if necessary. This will restart the EthNetIntel container only if it is already running.
+I added the following line to _/etc/config/crontab_. Modify it to use your container name, and the path to your `docker` command, if necessary. This will restart the EthNetIntel container only if it is already running.
 ```
 43 * * * * /share/CACHEDEV2_DATA/.qpkg/container-station/bin/docker inspect ethnetintel_ethnetintel_1 >/dev/null 2>&1 && /share/CACHEDEV2_DATA/.qpkg/container-station/bin/docker restart ethnetintel_ethnetintel_1
 ```
