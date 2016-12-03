@@ -10,3 +10,4 @@
 * Linking to ethstats.net
 * Accessing the Parity UI
 * [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#running-myetherwallet-locally)
+  * [Setting up the API Server](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#setting-up-the-api-server-on-the-qnap)
