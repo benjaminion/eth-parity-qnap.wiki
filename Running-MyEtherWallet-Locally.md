@@ -10,7 +10,7 @@ In the below I have applied the following settings. Feel free to change them for
 * Hostname: `mew.local`
 * QNAP IP address: `192.168.1.202`
 * MEW API port: `3000`
-* MEW web page port: `8080` (HTTP), `8081` (HTTPS)
+* MEW web page port: `8081` (HTTPS)
 
 ## Setting up the API Server on the QNAP
 
@@ -88,6 +88,7 @@ All you need to do on the PC you'll be using to access the local MEW is to set u
 192.168.1.202 mew.local
 ```
 
-Now you ought to be good to go!
+Now you should be good to go!
 
-For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8080` depending on your set-up.
+For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8081` depending on your set-up.  If you find that MEW can't display your account balances, it means something is broken.
+
