@@ -1,2 +1,64 @@
 # Running MyEtherWallet Locally
 
+I wanted to try running [MyEtherWallet](https://myetherwallet.com) (MEW) locally on the QNAP box for use with my [Ledger Nano S](https://www.ledgerwallet.com/products/12-ledger-nano-s). This is mainly because I had trouble accessing the node's Parity UI on the laptop I use most, but also because MEW works so beautifully with the Ledger device. Of course I could just use the Web version of MEW, but if you're going to go to all the trouble of running your own Ethereum node, you might as well use it.
+
+The following is based on the [instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) on the MEW GitHub pages, but it turns out to be a bit more complicated if you are not running MEW on the same machine as you are browsing from. Actually I ended up doing a fair bit of hacking around. The below gets the job done but may not be optimal.
+
+If you are using the Ledger Nano S, MEW insists that you connect with HTTPS; otherwise you can use HTTP. I've noted below where the configurations differ - HTTP is easier of course.
+
+## Setting up the API Server on the QNAP
+
+1. Install _Node.js v4_ from QNAP AppCenter.
+2. Follow the [official instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) steps 1 through 4 (download and extract source repository; run `npm install` in the _json\_relay\_node_ directory; open the _response.js_ file).
+3. In _response.js_ set both of the host addresses to `127.0.0.1`
+
+Now we need to insert some extra steps - editing the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, do one of the following.
+
+Notes:
+* With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I just found these key and certificate ready-installed on my QNAP box. YMMV.
+* The vhost name is up to you. I chose `mew.local` for consistency with ither things on my network.
+* The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't in use.
+
+#### _runServer.js_ With HTTPS
+```javascript
+var fs = require('fs');
+var vhost = require('vhost');
+var express = require('express');
+var https = require('https');
+var privateKey  = fs.readFileSync('/etc/ssl/private/myhost.key', 'utf8');
+var certificate = fs.readFileSync('/etc/ssl/certs/myhost.crt', 'utf8');
+var credentials = {key: privateKey, cert: certificate};
+var app = express();
+app.use(vhost('mew.local', require('./index.js').app));
+var httpsServer = https.createServer(credentials, app);
+httpsServer.listen(3000);
+```
+
+#### _runServer.js_ With HTTP
+```javascript
+var vhost = require('vhost');
+var express = require('express');
+var http = require('http');
+var app = express();
+app.use(vhost('mew.local', require('./index.js').app));
+var httpServer = http.createServer(app);
+httpServer.listen(3000);
+```
+
+Next steps:
+1. Edit the _/etc/hosts_ file on the QNAP to add the line `192.168.1.xxx mew.local`, changing the IP address here to the IP address of the QNAP which is connected to your LAN.
+2. Run `node runServer.js` and it should not return any errors.
+
+**TODO:** Work out how to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
+
+Testing this on the QNAP is difficult since there is no Web browser installed. In the end I found the following seemed reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
+
+#### Testing with HTTPS
+```
+wget --no-check-certificate https://mew.local:3000/api.mew
+```
+
+#### Testing with HTTP
+```
+wget http://mew.local:3000/api.mew
+```
