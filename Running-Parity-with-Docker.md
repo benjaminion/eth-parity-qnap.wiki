@@ -4,7 +4,7 @@
 
 I started with the QNAP _Container Station_ GUI, but quickly dropped to a command line to do most things. The GUI remains useful for quickly stopping and restarting containers, and for setting resources limits. You need to have _Container Station_ installed in any case to access Docker from the command line, so install it from the _App Center_.
 
-### Via the GUI
+### Via the QNAP GUI
 
 For my very first install of Parity I used the QNAP GUI app. In _Container Station_, select _Create Container_ and type "parity" in the search box. Available images will show up on the _Docker Hub_ tab. Click "Create" next to "ethcore/parity". (Be cautious about installing any other image than from _Ethcore_ - malicious versions that will steal your keys are not unknown.) You will be asked to select which version: select "stable-release" or "beta-release" from the drop-down list. After acknowledging the pop-up disclaimer click "Create" on the _Create Container_ dialogue. Parity should now start running!
 
