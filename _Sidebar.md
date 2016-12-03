@@ -7,6 +7,7 @@
   * [Memory usage in Docker](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#memory-usage-in-docker)
   * [Using a Docker Compose file](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#using-a-docker-compose-file)
 * [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image)
+  * [Why?](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#why)
   * [Using the official Docker file](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#using-the-official-docker-file)
   * [Building a specific Parity version](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#building-a-specific-parity-version)
   * [Avoiding hangups](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#avoiding-hangups)
