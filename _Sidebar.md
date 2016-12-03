@@ -8,7 +8,7 @@
   * [Using a Docker Compose file](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-Parity-with-Docker#using-a-docker-compose-file)
 * [Building your own Parity Docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image)
   * [Using the official Docker file](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#using-the-official-docker-file)
-  * [Building a specific version](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#building-a-specific-version)
+  * [Building a specific Parity version](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#building-a-specific-parity-version)
   * [Avoiding hangups](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image#avoiding-hangups)
 * [Linking to ethstats.net](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net)
   * [Build the ethnetintel docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#build-the-ethnetintel-docker-image)
