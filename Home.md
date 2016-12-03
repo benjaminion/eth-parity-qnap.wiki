@@ -19,6 +19,6 @@ The basic hardware is a [QNAP TS-253A](https://www.qnap.com/en-uk/product/model.
 
 I started playing with all this just ahead of the Great [Ethereum Network Attacks](https://blog.ethereum.org/2016/09/22/ethereum-network-currently-undergoing-dos-attack/). My initial configuration with 2x3TB WD Red HDDs and 4GB memory was difficult to keep synced during that saga. I upgraded one of the disks to an [SSD](http://www.samsung.com/semiconductor/minisite/ssd/product/consumer/750evo.html), and I upgraded the memory to 8GB. Unfortunately, the memory upgrade turned out to be faulty, and this caused a [lot of instability](https://github.com/ethcore/parity/issues/3432) in Parity. I'm now back to the original 4GB memory, though I've kept the SSD, and everything is rock-solid.
 
-As for networking, I'm on 56Kbit/s ADSL (10Kbit/s upload bandwidth). This seems sufficient for about 25 peers, perhaps more when the [state cleaning](https://www.reddit.com/r/ethereum/comments/5es5g4/a_state_clearing_faq/) is finished.
+As for networking, I'm on 56Kbit/s ADSL (10Kbit/s upload bandwidth). This seems sufficient for about 25 peers, perhaps more now the [state cleaning](https://www.reddit.com/r/ethereum/comments/5es5g4/a_state_clearing_faq/) is finished.
 
 QNAP firmware version is 4.2.2 which offers a basic Linux shell via _busybox_.
