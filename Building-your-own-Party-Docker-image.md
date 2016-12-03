@@ -88,7 +88,7 @@ Ordinarily on Linux/Unix I'd use the `nohup` command to avoid this, but it is no
 3. Do `Ctrl-A` `Ctrl-D` to disconnect from the `screen` session.
 4. Use `screen -r parity_build` to reconnect to the session later if necessary.
 
-You can use `screen -ls` to check what sessions are running. The QNAP also uses `screen` itself so you may see other sessions listed. You can log the output of the session to a file and use `tail -f` after detaching from the session to monitor progress: use the `-L` flag; it sends the session output to the file _screenlog.n_.
+You can use `screen -ls` to check what sessions are running. (The QNAP also uses `screen` itself so you may see other sessions listed.) You can log the output of the session to a file using the `-L` flag on `screen`, and use `tail -f screenlog.0` after detaching from the session to monitor progress.
 
 References for `screen`:
 * Man page: http://manpages.ubuntu.com/manpages/xenial/en/man1/screen.1.html
