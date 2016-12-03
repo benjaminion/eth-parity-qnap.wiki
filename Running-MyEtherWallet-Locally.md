@@ -90,5 +90,6 @@ All you need to do on the PC you'll be using to access the local MEW is to set u
 
 Now you should be good to go!
 
-For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8081` depending on your set-up.  If you find that MEW can't display your account balances, it means something is broken.
+For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8081` depending on your set-up. For HTTPS the browser will complain about the certificates being self-signed, and not being for the correct domain, but you can proceed anyway and all will be well.
 
+If you find that MEW can't display your account balances, it means something is broken somewhere. Double check all the steps. Make sure that the API server is running, look at the debug output to see if messages are reaching it.
