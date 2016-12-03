@@ -11,6 +11,10 @@
   * [Building a specific version](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#building-a-specific-version)
   * [Avoiding hangups](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Party-Docker-image#avoiding-hangups)
 * [Linking to ethstats.net](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net)
+  * [Build the ethnetintel docker image](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#build-the-ethnetintel-docker-image)
+  * [Mounting app.json file and getting the password](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#mounting-appjson-file-and-getting-the-password)
+  * [Docker Compose](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#docker-compose)
+  * [Periodically Restarting EthNetIntel](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#periodically-restarting-ethnetintel)
 * [Accessing the Parity UI](https://github.com/benjaminion/eth-parity-qnap/wiki/Accessing-the-Parity-UI) [Work in progress]
 * [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally)
   * [Setting up the API Server](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#setting-up-the-api-server-on-the-qnap)
