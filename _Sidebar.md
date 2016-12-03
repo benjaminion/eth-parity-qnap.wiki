@@ -11,3 +11,5 @@
 * Accessing the Parity UI
 * [Running MEW Locally](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#running-myetherwallet-locally)
   * [Setting up the API Server](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#setting-up-the-api-server-on-the-qnap)
+  * [Installing the MEW Web pages](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#installing-the-mew-web-pages)
+  * [Client-side config](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#client-side-config)
