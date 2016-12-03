@@ -10,7 +10,7 @@ In the below I have applied the following settings. Feel free to change them for
 * Hostname: `mew.local`
 * QNAP IP address: `192.168.1.202`
 * MEW API port: `3000`
-* MEW web page port: `8081` (HTTPS)
+* MEW web page port: `8081`
 
 ## Setting up the API Server on the QNAP
 
@@ -21,7 +21,7 @@ In the below I have applied the following settings. Feel free to change them for
 Now we need to insert some extra steps to configure the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, use one of the following scripts.
 
 Notes:
-* With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I just found these key and certificate ready-installed on my QNAP box. YMMV.
+* With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I found this key and certificate ready-installed on my QNAP box. YMMV.
 * The vhost name is up to you. I chose `mew.local` for consistency with other things on my network.
 * The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't already in use.
 
@@ -55,9 +55,9 @@ Next steps:
 1. Edit the _/etc/hosts_ file on the QNAP to add the line `192.168.1.202 mew.local`, changing the IP address here to the IP address of the QNAP which is connected to your LAN.
 2. Run `node runServer.js` and it should not return any errors.
 
-**TODO:** Work out how to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
+**TODO:** Find a good way to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
 
-Testing this on the QNAP is difficult since there is no Web browser installed. In the end I found the following seemed reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
+Testing the API server on the QNAP is difficult since there is no Web browser installed. In the end I found the following seemed reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
 
 #### Testing with HTTPS
 ```
@@ -83,7 +83,7 @@ DEBUG=express:* node runServer.js
 That's it for the QNAP configuration.
 
 ## Client-side config
-All you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivres/etc/hosts_. You need to add a line as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
+All that you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivres/etc/hosts_. Add a line to this file as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
 ```
 192.168.1.202 mew.local
 ```
