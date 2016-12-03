@@ -1,5 +1,3 @@
-# Building your own Parity Docker image
-
 I've found it useful to build my own Docker images for a couple of reasons. First, the builds on [Docker Hub](https://hub.docker.com/r/ethcore/parity/builds/) are sometimes delayed or fail. Second, you're never quite sure exactly which version you're getting from there. Parity's build system seems to trigger interim builds between official releases that may contain code that is later rolled back. I've had one blokchain database trashed by this; building my own images give me full version control.
 
 The downside is that a build from scratch takes over an hour. Docker caches some bits automatically, but this only saves a few minutes.
