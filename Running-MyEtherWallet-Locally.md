@@ -16,7 +16,7 @@ In the below I have applied the following settings. Feel free to change them for
 
 1. Install _Node.js v4_ from QNAP AppCenter.
 2. Follow the [official instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) steps 1 through 4 (download and extract source repository; run `npm install` in the _json\_relay\_node_ directory; open the _response.js_ file).
-3. In _response.js_ set both of the host addresses to `127.0.0.1`
+3. In _response.js_ set both of the host addresses to `127.0.0.1`. This assumes that you are running Parity with default options for JSON RPC (i.e. the interface is running only on _localhost_).
 
 Now we need to insert some extra steps - editing the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, do one of the following.
 
@@ -67,6 +67,11 @@ wget --no-check-certificate https://mew.local:3000/api.mew
 #### Testing with HTTP
 ```
 wget http://mew.local:3000/api.mew
+```
+
+Note that you can run the API server with debugging as follows to check that queries are reaching it. If it doesn't output anything when you try to interact with the local MEW site or run the above commands then the queries aren't reaching it.
+```
+DEBUG=express:* node runServer.js
 ```
 
 ## Installing the MEW Web pages
