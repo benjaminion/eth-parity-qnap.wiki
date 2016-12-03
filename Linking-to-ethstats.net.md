@@ -1,5 +1,3 @@
-# Linking to ethstats.net
-
 Now you've got your Parity node running, you want it to show up on the very funky https://ethstats.net/ dashboard, right? This is not entirely straightforward, but I'll tell you what's working for me.
 
 The good news is that a docker-based solution is available from the GitHub [eth-net-intelligence-api](https://github.com/cubedro/eth-net-intelligence-api) repository.
