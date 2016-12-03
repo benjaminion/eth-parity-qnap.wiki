@@ -27,7 +27,7 @@ You can still monitor the container in the _Container Station_ GUI.
 
 ## Extracting the blockchain folder
 
-At some point you're going to want to update the Docker image - I found that new images are released several times a week. I soon realised that if I just downloaded and ran a new image, I'd have to begin syncing all over again from scratch. Not an appealing prospect.
+At some point you're going to want to update the Docker image - I found that new images were released several times a week during the network attacks. I soon realised that if I just downloaded and ran a new image, I'd have to begin syncing all over again from scratch. Not an appealing prospect.
 
 To avoid this, it is necessary to store the blockchain data outside the Parity container.
 
