@@ -52,7 +52,7 @@ The notes in the Docker file for EthNetIntel suggest that the EthNetIntel contai
 
 For reasons unclear - and believe me I've tried hard to diagnose it - once a day the EthNetIntel process stops relaying statistics to the ethstats.net site. The container continues to run, everything looks OK locally, but the data stops getting through.
 
-Having failed to get to the bottom of this I've taken a brute-force approach and now use a `cron` job to restart the container every hour. This seems to be effective, if inelegant.
+Having failed to get to the bottom of this I've taken a brute-force approach and now use a `cron` job to restart the container periodically.
 
 I added the following line to _/etc/config/crontab_. Modify it to use your container name, and the path to your `docker` command, if necessary. This will restart the EthNetIntel container only if it is already running.
 ```
@@ -64,4 +64,4 @@ Now run
 crontab /etc/config/crontab
 ```
 
-This addition seems to survive reboots of the NAS.
+This will restart the EthNetIntel container at 43 minutes past every hour, which is effective, if somewhat inelegant. This addition seems to survive reboots of the NAS.
