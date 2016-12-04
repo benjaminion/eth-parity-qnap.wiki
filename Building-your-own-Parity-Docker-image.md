@@ -20,13 +20,13 @@ wget https://raw.githubusercontent.com/ethcore/parity/master/docker/ubuntu/Docke
 docker build -t my-parity-beta .
 ```
 
-After an hour or so you should have a shiny new Parity Docker image called _my-parity-stable_ or _my-parity-beta_ that you can reference in your Docker Compose files.
+All being well. after an hour or so you should have a shiny new Parity Docker image called _my-parity-stable_ or _my-parity-beta_ that you can reference in your Docker Compose files.
 
 ## Building a specific Parity version
 
-I prefer to build the commit hash of a specific Parity release. The commit hash is shown in the bar on the left of the [Releases page](https://github.com/ethcore/parity/releases).
+What I actually do is build the commit hash of a specific Parity release. The commit hash is shown in the bar on the left of the [Releases page](https://github.com/ethcore/parity/releases).
 
-For example, to build v1.4.5, the commit hash is `a028d04`. Just change the hash in the `git checkout` line to build a different commit. Note that we need to create a temporary branch in order to avoid getting into a "headless" state, and we removed the following `git pull` line.
+For example, to build v1.4.5, the commit hash is `a028d04`. Just change the hash value in the `git checkout` line to build a different commit. Note that we need to create a temporary branch in order to avoid getting into a "headless" state, and we removed the following `git pull` line.
 
 ```
 FROM ubuntu:14.04
