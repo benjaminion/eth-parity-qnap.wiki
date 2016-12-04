@@ -1,3 +1,5 @@
+# Notes on Running Parity on a QNAP NAS box
+
 ## Introduction
 
 I'm documenting here my adventures in setting up an Ethereum Parity node on a home NAS box. Planned scope of coverage is,
