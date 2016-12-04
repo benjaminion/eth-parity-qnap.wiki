@@ -1,8 +1,10 @@
-I wanted to try running [MyEtherWallet](https://myetherwallet.com) (MEW) locally on the QNAP box for use with my [Ledger Nano S](https://www.ledgerwallet.com/products/12-ledger-nano-s). This is mainly because I had trouble accessing the node's Parity UI on the laptop I use most, but also because MEW works so beautifully with the Ledger device. Of course I could just use the Web version of MEW, but if you're going to go to all the trouble of running your own Ethereum node, you might as well use it. And MyEtherWallet is awesome.
+MyEtherWallet is awesome.
+
+I wanted to try running [MyEtherWallet](https://myetherwallet.com) (MEW) locally on the QNAP box for use with my [Ledger Nano S](https://www.ledgerwallet.com/products/12-ledger-nano-s). This is mainly because I had trouble accessing the node's Parity UI on the laptop I use most, but also because MEW works so beautifully with the Ledger device. Of course I could just use the Web version of MEW, but if you're going to go to all the trouble of running your own Ethereum node, you might as well use it.
 
 The following is based on the [instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) on the MEW GitHub pages, but it turns out to be a bit more complicated if you are not running MEW on the same machine as you are browsing from. I ended up doing a fair bit of hacking around. The below gets the job done but may not be optimal.
 
-If you are using the Ledger Nano S, MEW insists that you connect with HTTPS; otherwise you can use HTTP. I've noted below where the configurations differ - HTTP is easier of course.
+If you are using the Ledger Nano S, MEW insists that you connect with HTTPS; otherwise you can use HTTP. I've noted below where the configurations differ - HTTP is a little bit easier of course.
 
 In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
 * Hostname: `mew.local`
@@ -10,16 +12,18 @@ In the below I have applied the following settings. Feel free to change them for
 * MEW API port: `3000`
 * MEW web page port: `8081`
 
+Note that I am just accessing the local MEW instance from my LAN, behind a NAT gateway and firewall. Instructions for putting up an Internet facing instance would differ, and security would be a big deal.
+
 ## Setting up the API Server on the QNAP
 
 1. Install _Node.js v4_ from QNAP AppCenter.
 2. Follow the [official instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) steps 1 through 4 (download and extract source repository; run `npm install` in the _json\_relay\_node_ directory; open the _response.js_ file).
-3. In _response.js_ set both of the host addresses to `127.0.0.1`. This assumes that you are running Parity with default options for JSON RPC (i.e. the interface is running only on _localhost_).
+3. In _response.js_ set both of the host addresses to `127.0.0.1`. This assumes that you are running Parity with default options for JSON RPC (i.e. the JSON RPC interface is running only on _localhost_).
 
 Now we need to insert some extra steps to configure the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, use one of the following scripts.
 
 Notes:
-* With the HTTPS file, the certs are self-siged by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I found this key and certificate ready-installed on my QNAP box. YMMV.
+* With the HTTPS set-up, the certs are self-signed by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I found this key and certificate ready-installed on my QNAP box. YMMV.
 * The vhost name is up to you. I chose `mew.local` for consistency with other things on my network.
 * The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't already in use.
 
@@ -55,7 +59,7 @@ Next steps:
 
 **TODO:** Find a good way to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
 
-Testing the API server on the QNAP is difficult since there is no Web browser installed. In the end I found the following seemed reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
+Testing the API server on the QNAP is difficult since there is no Web browser installed. In the end I found that the following seems reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
 
 #### Testing with HTTPS
 ```
