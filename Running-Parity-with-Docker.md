@@ -80,7 +80,7 @@ services:
 The new configurations added here are as follows.
 * `--cache-size 512` - allocate 512MB of cache for Parity to use as it sees fit.
 * `network_mode: host` - use the QNAP's native network rather than Docker's bridged network mode. Gives a small speedup, but seems to be a bit controversial for some reason. Anyway, it works well for me.
-* `mem_limit: 1.5G` - set the maximum RSS memory usage of the container to 1.5GB. This is plenty when the network is operating normally, even with the cache. If you eliminate the cache then 500MB may be enough.
+* `mem_limit: 1.5G` - set the maximum RSS memory usage of the container to 1.5GB. This is plenty when the network is operating normally, even with the cache. If you eliminate the cache then `500M` may be enough.
 
 Now all we need to do to update to the newest version of ethcore/parity:beta-release is the following (make sure you are in the same directory as the compose file).
 ```
