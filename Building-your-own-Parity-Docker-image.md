@@ -83,10 +83,10 @@ One problem I had was that sometimes my ssh connection into the QNAP would drop 
 
 Ordinarily on Linux/Unix I'd use the `nohup` command to avoid this, but it is not available on the QNAP command line. Instead I learnt something new: the `screen` command. `screen` is a basic in-terminal "window manager" that can own the processes for you if your session hangs up.
 
-1. Run `screen -L -S parity_build`.
+1. Run `screen -L -S PARITY`.
 2. Execute the long-running `docker build` command.
 3. Do `Ctrl-A` `Ctrl-D` to disconnect from the `screen` session.
-4. Use `screen -r parity_build` to reconnect to the session later if necessary.
+4. Use `screen -r PARITY` to reconnect to the session later if necessary.
 
 You can use `screen -ls` to check what sessions are running. (The QNAP also uses `screen` itself so you may see other sessions listed.) The `-L` flag to `screen` logs its output to a file; you can use `tail -f screenlog.0` after detaching from the session to monitor progress.
 
