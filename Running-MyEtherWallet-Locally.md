@@ -16,7 +16,7 @@ There are some configuration issues to consider. I want to use my Ledger Nano S.
 | QNAP vhost | HTTPS | HTTPS | Yes |
 
 In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
-* Hostname: `mew.local` (optional)
+* Hostname: `mew.local` (optional, used only on client PC and points to 192.168.1.202)
 * QNAP server IP address: `192.168.1.202`
 * MEW API port: `3000`
 * MEW web page port: `8881`
@@ -41,28 +41,28 @@ Add the following options to your Parity command line:
 
 To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy server](https://github.com/nodejitsu/node-http-proxy) on the QNAP. This uses Node.js, so better install _Node.js v4_ from QNAP AppCenter.
 
-Run `npm install http-proxy --save`
+1. Run `npm install http-proxy --save`
 
-Now create a _mew-https-proxy.js_ file as follows,
-```
-var fs = require('fs');
-var httpProxy = require('http-proxy');
+2. Now create a _mew-https-proxy.js_ file as follows,
+    ```
+    var fs = require('fs');
+    var httpProxy = require('http-proxy');
+    
+    httpProxy.createServer({
+      target: {
+        host: '127.0.0.1',
+        port: 8545
+      },
+      ssl: {
+        key: fs.readFileSync('/root/ssl/server.key', 'utf8'),
+        cert: fs.readFileSync('/root/ssl/server.crt', 'utf8')
+      }
+    }).listen(3000);
+    ```
 
-httpProxy.createServer({
-  target: {
-    host: '127.0.0.1',
-    port: 8545
-  },
-  ssl: {
-    key: fs.readFileSync('/root/ssl/server.key', 'utf8'),
-    cert: fs.readFileSync('/root/ssl/server.crt', 'utf8')
-  }
-}).listen(3000);
-```
+3. Run the server with `node mew-https-proxy.js`
 
-TODO: generating SSL certificate.
-
-Run the server with `node mew-https-proxy.js`
+4. TODO: generating SSL certificate.
 
 
 
@@ -159,7 +159,7 @@ DEBUG=express:* node runServer.js
 That's it for the QNAP configuration.
 
 ## Client-side config
-All that you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivres/etc/hosts_. Add a line to this file as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
+All that you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivers/etc/hosts_. Add a line to this file as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
 ```
 192.168.1.202 mew.local
 ```
