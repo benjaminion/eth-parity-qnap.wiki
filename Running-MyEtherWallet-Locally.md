@@ -67,6 +67,8 @@ To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy ser
 
 To check all is well with the HTTPS set up, navigate to https://192.168.1.202:3000, and you ought to see a message like "Used HTTP Method is not allowed. POST or OPTIONS is required" and the green padlock in the address bar. There should be no security errors or warnings.
 
+TODO: work out how to start the proxy as a service on QNAP startup.
+
 ## MyEtherWallet set-up
 
 ### Local files
