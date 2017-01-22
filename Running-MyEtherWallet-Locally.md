@@ -1,5 +1,3 @@
-_Beware! Work-in-progress. Updating to reflect MEW's new Custom Node functionality_
-
 [MyEtherWallet](https://myetherwallet.com) is awesome.
 
 I wanted to try running MyEtherWallet (MEW) locally on the QNAP box for use with my [Ledger Nano S](https://www.ledgerwallet.com/products/12-ledger-nano-s). This is mainly because I had trouble accessing the node's Parity UI on the laptop I use most, but also because MEW works so beautifully with the Ledger device. Of course I could just use the Web version of MEW, but if you're going to go to all the trouble of running your own Ethereum node, you might as well use it.
@@ -15,22 +13,21 @@ There are some configuration issues to consider. I want to use my Ledger Nano S.
 | QNAP vhost | HTTP | HTTP(S) | No |
 | QNAP vhost | HTTPS | HTTPS | Yes |
 
-In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
+In the below I have applied the following settings. Change them appropriately for your own environment. As long as you are consistent it should all be fine.
 * Hostname: `mew.local` (optional, used only on client PC and points to 192.168.1.202)
 * QNAP server IP address: `192.168.1.202`
-* MEW API port: `3000`
-* MEW web page port: `8881`
+* JSON RPC port: `8545` (standard), `3000` (https via proxy)
 
-## Setting up Parity
+## Server set-up
 
-### For HTTP access
+### For HTTP access to JSON RPC
 
-Add the following options to your Parity command line (substituting your own IP address - or use 'all'. You may need to update _app.json_ for ethnetintel to match this if you specify the server's IP address. Whatever IP address you use, I gather that it's not a good idea to expose it to the outside world):
+Add the following options to your Parity command line (substituting your own IP address, or use 'all'. You may need to update _app.json_ for Ethnetintel to match this. Whatever IP address you use, usual advice is that it's not a good idea to expose it to the outside world):
 ```
 --jsonrpc-interface 192.168.1.202 --jsonrpc-cors "*" --jsonrpc-hosts all --keys-path "dont_put_secret_files_here_ever"
 ```
 
-### For HTTPS access
+### For HTTPS access to JSON RPC
 
 We're going to use a local proxy on the QNAP server to achieve this.
 
@@ -39,11 +36,13 @@ Add the following options to your Parity command line:
 --jsonrpc-interface 127.0.0.1 --jsonrpc-cors "*" --jsonrpc-hosts all --keys-path "dont_put_secret_files_here_ever"
 ```
 
-To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy server](https://github.com/nodejitsu/node-http-proxy) on the QNAP. This uses Node.js, so better install _Node.js v4_ from QNAP AppCenter.
+To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy server](https://github.com/nodejitsu/node-http-proxy) on the QNAP.
 
-1. Run `npm install http-proxy --save`
+1. Install _Node.js v4_ from QNAP AppCenter.
 
-2. Now create a _mew-https-proxy.js_ file as follows,
+2. Run `npm install http-proxy --save`
+
+3. Now create a _mew-https-proxy.js_ file as follows,
     ```
     var fs = require('fs');
     var httpProxy = require('http-proxy');
@@ -54,118 +53,56 @@ To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy ser
         port: 8545
       },
       ssl: {
-        key: fs.readFileSync('/root/ssl/server.key', 'utf8'),
-        cert: fs.readFileSync('/root/ssl/server.crt', 'utf8')
+        key: fs.readFileSync('/path/to/server.key', 'utf8'),
+        cert: fs.readFileSync('/path/to/server.crt', 'utf8')
       }
     }).listen(3000);
     ```
 
-3. Run the server with `node mew-https-proxy.js`
+4. Run the server with `node mew-https-proxy.js`
 
-4. TODO: generating SSL certificate.
+5. The proxy set-up above pre-supposes that you have available server SSL keys and certificates. There may be certificates installed on the QNAP already that you can use in _/etc/ssl/private/myhost.key_ and _/etc/ssl/private/myhost.crt_. I made my own self-signed certificate using instructions [here](https://devcenter.heroku.com/articles/ssl-certificate-self) for a single domain, and [here](http://apetec.com/support/GenerateSAN-CSR.htm) for a multiple domain certificate.
 
+6. If you are using a non-official certificate (e.g. self-signed) then it will need to be installed in your browser. For Chrome, you can export the certificate to a file, and then import it into _Trusted Root Certification Authorities_ under Settings -> Show Advanced Settings -> HTTPS/SSL Manage Certificates.
 
+To check all is well with the HTTPS set up, navigate to https://192.168.1.202:3000, and you ought to see a message like "Used HTTP Method is not allowed. POST or OPTIONS is required" and the green padlock in the address bar. There should be no security errors or warnings.
 
-***
-_Below here is old stuff..._
+## MyEtherWallet set-up
 
+### Local files
 
+If you are not concerned about HTTPS, simplest is probably to download and unpack the MEW files (_dist-vxxx.zip_, from https://github.com/kvhnuke/etherwallet/releases/latest) to your PC and navigate to _index.html_. You can then just enter the info for your node in the _Add Custom Node_ dialogue. For my set-up:
 
-The simplest configuration
-If you are not concerned about HTTPS, simplest is probably to unpack the MEW files (_dist-vxxx.zip_, from https://github.com/kvhnuke/etherwallet/releases/latest) to your PC
+When serving JSON RPC over HTTP:
+* Node Name: MyNode
+* URL: http://192.168.1.202
+* Port: 8545
 
+When serving JSON RPC over HTTPS:
+* Node Name: MyNode
+* URL: https://192.168.1.202
+* Port: 3000
 
+Note that the Ledger Nano S won't work in this configuration, but it's fine for other ways of unlocking your keys.
 
-The following is based on the [instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) on the MEW GitHub pages, but it turns out to be a bit more complicated if you are not running MEW on the same machine as you are browsing from. I ended up doing a fair bit of hacking around. The below gets the job done but may not be optimal.
+### The official MEW website
 
-If you are using the Ledger Nano S, MEW insists that you connect with HTTPS; otherwise you can use HTTP. I've noted below where the configurations differ - HTTP is a little bit easier of course.
+If you are serving the JSON RPC over HTTPS you can hook up the [official](https://www.myetherwallet.com/) MEW website to your own node:
 
-In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
-* Hostname: `mew.local`
-* QNAP IP address: `192.168.1.202`
-* MEW API port: `3000`
-* MEW web page port: `8081`
+* Node Name: MyNode
+* URL: https://192.168.1.202
+* Port: 3000
 
-Note that I am just accessing the local MEW instance from my LAN, behind a NAT gateway and firewall. Instructions for putting up an Internet facing instance would differ, and security would be a big deal.
+### On the QNAP server
 
-## Setting up the API Server on the QNAP
+You can also install the MEW pages on the QNAP Web Server where you are running Parity.
 
-1. Install _Node.js v4_ from QNAP AppCenter.
-2. Follow the [official instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) steps 1 through 4 (download and extract source repository; run `npm install` in the _json\_relay\_node_ directory; open the _response.js_ file).
-3. In _response.js_ set both of the host addresses to `127.0.0.1`. This assumes that you are running Parity with default options for JSON RPC (i.e. the JSON RPC interface is running only on _localhost_).
+To do this, I configured a vhost for the domain _mew.local_ and added an entry to my local Windows hosts file on the client PC (_C:/Windows/System32/drivers/etc/hosts_) to point _mew.local_ to 192.168.1.202. (You don't need to do this on the server side.)
 
-Now we need to insert some extra steps to configure the _runServer.js_ file. Depending on whether you plan to use HTTPS or HTTP, use one of the following scripts.
+The _mew.local_ vhost is configured to be served over HTTPS on port 8881. You can install your self-signed certificate for the domain using QNAP's control panel (Control Panel -> Security -> Certificate and Private Key), or you can just ignore the browser warnings and click through them.
 
-Notes:
-* With the HTTPS set-up, the certs are self-signed by QNAP and the Chrome browser will complain bitterly. In the end it will all work, though. I found this key and certificate ready-installed on my QNAP box. YMMV.
-* The vhost name is up to you. I chose `mew.local` for consistency with other things on my network.
-* The port number (3000 below) is also up to you. The QNAP already has a lot of ports open, so I just chose a number that wasn't already in use.
+Unpack the MEW distribution in your vhost's home directory, browse to https://mew.local:8881 and you are good to go:
 
-#### _runServer.js_ With HTTPS
-```javascript
-var fs = require('fs');
-var vhost = require('vhost');
-var express = require('express');
-var https = require('https');
-var privateKey  = fs.readFileSync('/etc/ssl/private/myhost.key', 'utf8');
-var certificate = fs.readFileSync('/etc/ssl/certs/myhost.crt', 'utf8');
-var credentials = {key: privateKey, cert: certificate};
-var app = express();
-app.use(vhost('mew.local', require('./index.js').app));
-var httpsServer = https.createServer(credentials, app);
-httpsServer.listen(3000);
-```
-
-#### _runServer.js_ With HTTP
-```javascript
-var vhost = require('vhost');
-var express = require('express');
-var http = require('http');
-var app = express();
-app.use(vhost('mew.local', require('./index.js').app));
-var httpServer = http.createServer(app);
-httpServer.listen(3000);
-```
-
-Next steps:
-1. Edit the _/etc/hosts_ file on the QNAP to add the line `192.168.1.202 mew.local`, changing the IP address here to the IP address of the QNAP which is connected to your LAN.
-2. Run `node runServer.js` and it should not return any errors.
-
-**TODO:** Find a good way to persist these changes. I.e. get the server to run at startup, and to reinsert the mew.local address automatically since the _/etc/hosts/_ change does not survive a reboot.
-
-Testing the API server on the QNAP is difficult since there is no Web browser installed. In the end I found that the following seems reliable.  If the relevant `wget` command below returns a "400 Bad Request" error, it means everything is fine (strange, but true). Any other error, particularly 404, means it is not working.
-
-#### Testing with HTTPS
-```
-wget --no-check-certificate https://mew.local:3000/api.mew
-```
-
-#### Testing with HTTP
-```
-wget http://mew.local:3000/api.mew
-```
-
-Note that you can run the API server with debugging as follows to check that queries are reaching it. If it doesn't output anything when you try to interact with the local MEW site or run the above commands then the queries aren't reaching it.
-```
-DEBUG=express:* node runServer.js
-```
-
-## Installing the MEW Web pages
-1. On the QNAP, in _Control Panel_ -> _Applications_ -> _Web Server_ -> _Virtual Host_ set up a vhost for mew.local. Choose either HTTP or HTTPS consistent with how you set things up above and assign a port. I'm using HTTPS on port 8081.
-2. Download the MEW distribution, _dist-vxxx.zip_, from https://github.com/kvhnuke/etherwallet/releases/latest (TODO: work out if we can just copy/paste from the source distribution above).
-3. Unpack this so that the _dist/_ directory becomes the directory you set up for the vhost in step 1. (Rename the directory if you like: mine's called _mew.local_ for obvious resons.)
-4. Edit _js/etherwallet-master.js_ to set `ajaxReq.SERVERURL = "https://mew.local:3000/api.mew";` or `ajaxReq.SERVERURL = "http://mew.local:3000/api.mew";` depending on your HTTPS or HTTP choice.
-
-That's it for the QNAP configuration.
-
-## Client-side config
-All that you need to do on the PC you'll be using to access the local MEW is to set up the hostname.  On Linux, edit the _/etc/hosts_ file. On Windows try _C:/Windows/System32/drivers/etc/hosts_. Add a line to this file as follows, where the IP address is that of the QNAP box, and the hostname is whatever you chose above.
-```
-192.168.1.202 mew.local
-```
-
-Now you should be good to go!
-
-For use with the Ledger, the Chrome browser seems best. Otherwise Firefox also works fine.  Visit either `https://mew.local:8081/` or `http://mew.local:8081` depending on your set-up. For HTTPS the browser will complain about the certificates being self-signed, and not being for the correct domain, but you can proceed anyway and all will be well.
-
-If you find that MEW can't display your account balances, it means something is broken somewhere. Double check all the steps. Make sure that the API server is running, look at the debug output to see if messages are reaching it.
+* Node Name: MyNode
+* URL: https://192.168.1.202 or https://mew.local
+* Port: 3000
