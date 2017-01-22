@@ -1,6 +1,80 @@
+_Beware! Work-in-progress. Updating to reflect MEW's new Custom Node functionality_
+
 [MyEtherWallet](https://myetherwallet.com) is awesome.
 
 I wanted to try running MyEtherWallet (MEW) locally on the QNAP box for use with my [Ledger Nano S](https://www.ledgerwallet.com/products/12-ledger-nano-s). This is mainly because I had trouble accessing the node's Parity UI on the laptop I use most, but also because MEW works so beautifully with the Ledger device. Of course I could just use the Web version of MEW, but if you're going to go to all the trouble of running your own Ethereum node, you might as well use it.
+
+The good news is that the MEW team has made this much easier than it used to be with their "Add Custom Node" functionality. You can drop down the list at the top right of the MEW page and point it to your own node by inputting the three parameters: Name (anything), the URL and the port.
+
+There are some configuration issues to consider. I want to use my Ledger Nano S. This means that I must use a version of MEW served over HTTPS (it refuses to connect otherwise). This in turn means that I must access Parity's JSON RPC interface via HTTPS. We'll see how to do that in a bit.
+
+| MEW host | MEW protocol | Parity JSON RPC | Can use Nano S? |
+| --- | --- | --- | --- |
+| myetherwallet.com | HTTPS | HTTPS | Yes |
+| Local files | file:// | HTTP(S) | No |
+| QNAP vhost | HTTP | HTTP(S) | No |
+| QNAP vhost | HTTPS | HTTPS | Yes |
+
+In the below I have applied the following settings. Feel free to change them for your own environment. As long as you are consistent it should all be fine.
+* Hostname: `mew.local` (optional)
+* QNAP server IP address: `192.168.1.202`
+* MEW API port: `3000`
+* MEW web page port: `8881`
+
+## Setting up Parity
+
+### For HTTP access
+
+Add the following options to your Parity command line (substituting your own IP address - or use 'all'. You may need to update _app.json_ for ethnetintel to match this if you specify the server's IP address. Whatever IP address you use, I gather that it's not a good idea to expose it to the outside world):
+```
+--jsonrpc-interface 192.168.1.202 --jsonrpc-cors "*" --jsonrpc-hosts all --keys-path "dont_put_secret_files_here_ever"
+```
+
+### For HTTPS access
+
+We're going to use a local proxy on the QNAP server to achieve this.
+
+Add the following options to your Parity command line:
+```
+--jsonrpc-interface 127.0.0.1 --jsonrpc-cors "*" --jsonrpc-hosts all --keys-path "dont_put_secret_files_here_ever"
+```
+
+To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy server](https://github.com/nodejitsu/node-http-proxy) on the QNAP. This uses Node.js, so better install _Node.js v4_ from QNAP AppCenter.
+
+Run `npm install http-proxy --save`
+
+Now create a _mew-https-proxy.js_ file as follows,
+```
+var fs = require('fs');
+var httpProxy = require('http-proxy');
+
+httpProxy.createServer({
+  target: {
+    host: '127.0.0.1',
+    port: 8545
+  },
+  ssl: {
+    key: fs.readFileSync('/root/ssl/server.key', 'utf8'),
+    cert: fs.readFileSync('/root/ssl/server.crt', 'utf8')
+  }
+}).listen(3000);
+```
+
+TODO: generating SSL certificate.
+
+Run the server with `node mew-https-proxy.js`
+
+
+
+***
+_Below here is old stuff..._
+
+
+
+The simplest configuration
+If you are not concerned about HTTPS, simplest is probably to unpack the MEW files (_dist-vxxx.zip_, from https://github.com/kvhnuke/etherwallet/releases/latest) to your PC
+
+
 
 The following is based on the [instructions](https://github.com/kvhnuke/etherwallet/tree/gh-pages#use-your-own-servernode-guide) on the MEW GitHub pages, but it turns out to be a bit more complicated if you are not running MEW on the same machine as you are browsing from. I ended up doing a fair bit of hacking around. The below gets the job done but may not be optimal.
 
