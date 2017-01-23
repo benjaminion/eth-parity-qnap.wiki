@@ -7,7 +7,7 @@ I'm documenting here my adventures in setting up an Ethereum Parity node on a ho
  * [Building your own](https://github.com/benjaminion/eth-parity-qnap/wiki/Building-your-own-Parity-Docker-image) Parity Docker image
  * [Linking to](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#linking-to-ethstatsnet) ethstats.net
  * Setting up the Parity UI for access from the LAN [work in progress]
- * Setting up a [local instance](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally) of [MyEtherWallet](https://myetherwallet.com)
+ * [Connecting](https://github.com/benjaminion/eth-parity-qnap/wiki/Connecting-to-MyEtherWallet) to [MyEtherWallet](https://myetherwallet.com)
 
 Where I'm using Docker it should pretty much translate directly across to other Docker-supporting platforms, at least the command-line bits, but no promises.
 
