@@ -42,7 +42,7 @@ To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy ser
 
 2. Run `npm install http-proxy --save`
 
-3. Now create a _mew-https-proxy.js_ file as follows,
+3. Now create a _mew-https-proxy.js_ file as follows. Substitute your own configuration items.
     ```
     var fs = require('fs');
     var httpProxy = require('http-proxy');
@@ -59,13 +59,13 @@ To convert the Parity JSON RPC interface to HTTPS we will configure a [proxy ser
     }).listen(3000);
     ```
 
-4. Run the server with `node mew-https-proxy.js`
+4. Start the proxy with `node mew-https-proxy.js`
 
 5. The proxy set-up above pre-supposes that you have available server SSL keys and certificates. There may be certificates installed on the QNAP already that you can use in _/etc/ssl/private/myhost.key_ and _/etc/ssl/private/myhost.crt_. I made my own self-signed certificate using instructions [here](https://devcenter.heroku.com/articles/ssl-certificate-self) for a single domain, and [here](http://apetec.com/support/GenerateSAN-CSR.htm) for a multiple domain certificate.
 
 6. If you are using a non-official certificate (e.g. self-signed) then it will need to be installed in your browser. For Chrome, you can export the certificate to a file, and then import it into _Trusted Root Certification Authorities_ under Settings -> Show Advanced Settings -> HTTPS/SSL Manage Certificates.
 
-To check all is well with the HTTPS set up, navigate to https://192.168.1.202:3000, and you ought to see a message like "Used HTTP Method is not allowed. POST or OPTIONS is required" and the green padlock in the address bar. There should be no security errors or warnings.
+To check all is well with the HTTPS proxy set up, navigate to https://192.168.1.202:3000, and you ought to see a message like "Used HTTP Method is not allowed. POST or OPTIONS is required" and the green padlock in the address bar. There should be no security errors or warnings.
 
 TODO: work out how to start the proxy as a service on QNAP startup.
 
