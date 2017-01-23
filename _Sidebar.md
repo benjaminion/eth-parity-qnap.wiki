@@ -17,6 +17,6 @@
   * [Docker Compose](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#docker-compose)
   * [Periodically Restarting EthNetIntel](https://github.com/benjaminion/eth-parity-qnap/wiki/Linking-to-ethstats.net#periodically-restarting-ethnetintel)
 5. [**Accessing the Parity UI**](https://github.com/benjaminion/eth-parity-qnap/wiki/Accessing-the-Parity-UI) [Work in progress]
-6. [**Running MEW Locally**](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally)
-  * [Server set-up](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#server-set-up)
-  * [MyEtherWallet set-up](https://github.com/benjaminion/eth-parity-qnap/wiki/Running-MyEtherWallet-Locally#myetherwallet-set-up)
+6. [**Connecting to MyEtherWallet**](https://github.com/benjaminion/eth-parity-qnap/wiki/Connecting-to-MyEtherWallet)
+  * [Server set-up](https://github.com/benjaminion/eth-parity-qnap/wiki/Connecting-to-MyEtherWallet#server-set-up)
+  * [MyEtherWallet set-up](https://github.com/benjaminion/eth-parity-qnap/wiki/Connecting-to-MyEtherWallet#myetherwallet-set-up)
